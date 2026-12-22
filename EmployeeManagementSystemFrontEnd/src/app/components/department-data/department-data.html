@@ -1,0 +1,19 @@
+<h2>Departments</h2>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+  </tr>
+
+  @for (d of departments(); track d.deptId) {
+    <tr>
+      <td>{{ d.deptId }}</td>
+      <td>{{ d.deptName }}</td>
+    </tr>
+  } @empty {
+    <tr>
+      <td colspan="2">No departments</td>
+    </tr>
+  }
+</table>

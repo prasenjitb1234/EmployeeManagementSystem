@@ -1,0 +1,18 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Department } from '../interfaces/department';
+
+@Service()
+export class DepartmentService {
+
+    private http = inject(HttpClient);
+
+    private baseUrl = 'http://localhost:8080/api';
+
+    getAll() : Observable<Department[]>{
+        return this.http.get<Department[]>(`${this.baseUrl}/departments`);
+    }
+
+
+}
