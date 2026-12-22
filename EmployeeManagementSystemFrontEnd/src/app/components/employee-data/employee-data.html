@@ -1,0 +1,25 @@
+<h2>Employees</h2>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Designation</th>
+    <th>Department</th>
+  </tr>
+
+  @for (e of employees(); track e.empId) {
+    <tr>
+      <td>{{ e.empId }}</td>
+      <td>{{ e.firstName }} {{ e.lastName }}</td>
+      <td>{{ e.email }}</td>
+      <td>{{ e.designation }}</td>
+      <td>{{ e.department.deptName }}</td>
+    </tr>
+  } @empty {
+    <tr>
+      <td colspan="5">No employees</td>
+    </tr>
+  }
+</table>
