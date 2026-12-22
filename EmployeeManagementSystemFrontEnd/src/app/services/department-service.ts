@@ -16,4 +16,8 @@ export class DepartmentService {
   create(department: Department): Observable<Department> {
     return this.http.post<Department>(`${this.baseUrl}/departments`, department);
   }
+
+  delete(deptId: number): Observable<string> {
+  return this.http.delete(`${this.baseUrl}/departments/${deptId}`, { responseType: 'text' });
+}
 }

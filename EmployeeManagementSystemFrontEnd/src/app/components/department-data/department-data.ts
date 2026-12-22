@@ -35,4 +35,13 @@ export class DepartmentData {
       error: (err) => console.error(err),
     });
   }
+
+  deleteDepartment(deptId: number) {
+  if (!confirm('Delete this department?')) return;
+
+  this.departmentService.delete(deptId).subscribe({
+    next: () => this.departments.update(list => list.filter(d => d.deptId !== deptId)),
+    error: err => console.error(err),
+  });
+}
 }

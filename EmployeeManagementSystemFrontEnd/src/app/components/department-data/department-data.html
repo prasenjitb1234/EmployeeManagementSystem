@@ -9,12 +9,14 @@
   <tr>
     <th>ID</th>
     <th>Name</th>
+    <th>Actions</th>
   </tr>
 
   @for (d of departments(); track d.deptId) {
     <tr>
       <td>{{ d.deptId }}</td>
       <td>{{ d.deptName }}</td>
+      <td><button type="button" (click)="deleteDepartment(d.deptId!)">Delete</button></td>
     </tr>
   } @empty {
     <tr>
