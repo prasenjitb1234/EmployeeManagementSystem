@@ -1,0 +1,151 @@
+
+<div class="container mt-4">
+
+  <h3 class="mb-3">Employees</h3>
+
+  <!-- Form -->
+  <div class="card mb-4">
+    <div class="card-body">
+
+      <h6 class="mb-3">
+        {{ editId() === null ? 'Add Employee' : 'Update Employee' }}
+      </h6>
+
+      <form [formGroup]="form" (ngSubmit)="saveEmployee()">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-control"
+                   formControlName="firstName" placeholder="First name">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-control"
+                   formControlName="lastName" placeholder="Last name">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control"
+                   formControlName="email" placeholder="Email">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Designation</label>
+            <input type="text" class="form-control"
+                   formControlName="designation" placeholder="Designation">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Location</label>
+            <input type="text" class="form-control"
+                   formControlName="location" placeholder="Location">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Salary</label>
+            <input type="number" class="form-control"
+                   formControlName="salary" placeholder="Salary">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Joining Date</label>
+            <input type="date" class="form-control"
+                   formControlName="joiningDate">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Department</label>
+            <select class="form-select" formControlName="departmentId">
+              <option value="">Select Department</option>
+              @for (d of departments(); track d.deptId) {
+                <option [value]="d.deptId">{{ d.deptName }}</option>
+              }
+            </select>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary me-2"
+                [disabled]="form.invalid">
+          {{ editId() === null ? 'Add Employee' : 'Update Employee' }}
+        </button>
+
+        @if (editId() !== null) {
+          <button type="button" class="btn btn-outline-secondary"
+                  (click)="cancelEdit()">
+            Cancel
+          </button>
+        }
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Employee Table -->
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h5 class="mb-0">Employee List</h5>
+    <span class="text-muted small">Total: {{ employees().length }}</span>
+  </div>
+
+  <div class="card">
+    <div class="table-responsive">
+
+      <table class="table table-hover align-middle mb-0">
+
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Designation</th>
+            <th>Location</th>
+            <th>Salary</th>
+            <th>Joining Date</th>
+            <th>Department</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (e of employees(); track e.empId) {
+            <tr>
+              <td>{{ e.empId }}</td>
+              <td>{{ e.firstName }} {{ e.lastName }}</td>
+              <td>{{ e.email }}</td>
+              <td>{{ e.designation }}</td>
+              <td>{{ e.location }}</td>
+              <td>{{ e.salary }}</td>
+              <td>{{ e.joiningDate }}</td>
+              <td>{{ e.department?.deptName }}</td>
+
+              <td class="text-end">
+                <button type="button" class="btn btn-sm btn-outline-primary me-2"
+                        (click)="editEmployee(e)">
+                  Edit
+                </button>
+
+                <button type="button" class="btn btn-sm btn-outline-danger"
+                        (click)="deleteEmployee(e.empId!)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="9" class="text-center text-muted py-4">
+                No employees found.
+              </td>
+            </tr>
+          }
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,88 @@
+
+<div class="container mt-4">
+
+  <h3 class="mb-3">Departments</h3>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="saveDepartment()">
+
+        <div class="row align-items-end">
+
+          <div class="col-md-8 mb-2">
+            <label class="form-label">Department Name</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="deptName"
+              placeholder="Enter department name">
+          </div>
+
+          <div class="col-md-4 mb-2">
+            <button type="submit" class="btn btn-primary me-2"
+                    [disabled]="form.invalid">
+              {{ editId() === null ? 'Add Department' : 'Update Department' }}
+            </button>
+
+            @if (editId() !== null) {
+              <button type="button" class="btn btn-outline-secondary"
+                      (click)="cancelEdit()">
+                Cancel
+              </button>
+            }
+          </div>
+
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h5 class="mb-0">Department List</h5>
+    <span class="text-muted small">Total: {{ departments().length }}</span>
+  </div>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Department Name</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (d of departments(); track d.deptId) {
+            <tr>
+              <td>{{ d.deptId }}</td>
+              <td>{{ d.deptName }}</td>
+              <td class="text-end">
+                <button type="button" class="btn btn-sm btn-outline-primary me-2"
+                        (click)="editDepartment(d)">
+                  Edit
+                </button>
+
+                <button type="button" class="btn btn-sm btn-outline-danger"
+                        (click)="deleteDepartment(d.deptId!)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3" class="text-center text-muted py-4">
+                No departments found.
+              </td>
+            </tr>
+          }
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+
+</div>
