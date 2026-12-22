@@ -1,5 +1,10 @@
 <h2>Departments</h2>
 
+<form [formGroup]="form" (ngSubmit)="addDepartment()">
+  <input formControlName="deptName" placeholder="Department name">
+  <button type="submit" [disabled]="form.invalid">Add</button>
+</form>
+
 <table border="1">
   <tr>
     <th>ID</th>

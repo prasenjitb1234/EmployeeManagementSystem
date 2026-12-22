@@ -5,14 +5,15 @@ import { Department } from '../interfaces/department';
 
 @Service()
 export class DepartmentService {
+  private http = inject(HttpClient);
 
-    private http = inject(HttpClient);
+  private baseUrl = 'http://localhost:8080/api';
 
-    private baseUrl = 'http://localhost:8080/api';
+  getAll(): Observable<Department[]> {
+    return this.http.get<Department[]>(`${this.baseUrl}/departments`);
+  }
 
-    getAll() : Observable<Department[]>{
-        return this.http.get<Department[]>(`${this.baseUrl}/departments`);
-    }
-
-
+  create(department: Department): Observable<Department> {
+    return this.http.post<Department>(`${this.baseUrl}/departments`, department);
+  }
 }
