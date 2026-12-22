@@ -18,6 +18,10 @@ export class DepartmentService {
   }
 
   delete(deptId: number): Observable<string> {
-  return this.http.delete(`${this.baseUrl}/departments/${deptId}`, { responseType: 'text' });
-}
+    return this.http.delete(`${this.baseUrl}/departments/${deptId}`, { responseType: 'text' });
+  }
+
+  update(deptId: number, department: Department): Observable<Department> {
+    return this.http.put<Department>(`${this.baseUrl}/departments/${deptId}`, department);
+  }
 }
